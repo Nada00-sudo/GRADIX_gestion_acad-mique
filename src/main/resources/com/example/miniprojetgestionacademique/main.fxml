@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.miniprojetgestionacademique.controller.MainController"
+            fx:id="root"
+            stylesheets="@style.css">
+
+    <!-- ===== MENU GAUCHE ===== -->
+    <left>
+        <VBox spacing="20" prefWidth="230" styleClass="menu">
+
+            <!-- LOGO -->
+            <VBox alignment="CENTER">
+                <ImageView fitWidth="200"
+           fitHeight="200"
+           preserveRatio="true">
+    <image>
+        <Image url="/logo.png"/>
+    </image>
+</ImageView>
+
+
+                <Label text="Gestion Académique" styleClass="logo-text"/>
+            </VBox>
+
+            <Separator/>
+
+            <!-- BOUTONS -->
+            <Button text="Filières" onAction="#openFiliere" styleClass="menu-btn"/>
+            <Button text="Étudiants" onAction="#openEleve" styleClass="menu-btn"/>
+            <Button text="Cours" onAction="#openCours" styleClass="menu-btn"/>
+            <Button text="Dossier Administratif" onAction="#openDossier" styleClass="menu-btn"/>
+
+        </VBox>
+    </left>
+
+    <!-- ===== CONTENU ===== -->
+    <center>
+    <ScrollPane fx:id="scrollPane"
+                fitToWidth="true"
+                fitToHeight="false"
+                pannable="true">
+        <content>
+            <VBox fx:id="centerContent" spacing="20" style="-fx-padding: 30;"/>
+        </content>
+    </ScrollPane>
+</center>
+
+
+</BorderPane>

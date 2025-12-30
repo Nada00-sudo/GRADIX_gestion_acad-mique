@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.miniprojetgestionacademique.controller.CoursController"
+      spacing="30"
+      style="-fx-padding: 50;">
+
+    <!-- ===== RECHERCHE PAR ID ===== -->
+    <HBox spacing="15"
+          alignment="CENTER"
+          style="-fx-background-color: #f3f0fa;
+                 -fx-padding: 15;
+                 -fx-background-radius: 12;
+                 -fx-border-radius: 12;
+                 -fx-border-color: #d1c4e9;
+                 -fx-border-width: 1;">
+
+        <Label text="ID Cours"
+               style="-fx-font-weight: bold;
+                      -fx-text-fill: #5e35b1;" />
+
+        <TextField fx:id="idField"
+                   promptText="Ex: 1"
+                   prefWidth="300"
+                   style="-fx-background-radius: 8;
+                          -fx-border-radius: 8;
+                          -fx-border-color: #90caf9;" />
+
+        <Button text="🔍 Rechercher"
+                onAction="#searchById"
+                style="-fx-background-color: linear-gradient(#42a5f5, #1e88e5);
+                       -fx-text-fill: white;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 20;
+                       -fx-cursor: hand;" />
+    </HBox>
+
+    <!-- ===== TABLE DES COURS ===== -->
+    <VBox spacing="10"
+          alignment="CENTER"
+          prefWidth="600">
+
+        <Label text="Liste des Cours"
+               style="-fx-font-size: 18px;" />
+
+        <TableView fx:id="tableCours" prefWidth="550">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="colCode" text="Code" prefWidth="150"/>
+                <TableColumn fx:id="colIntitule" text="Intitulé" prefWidth="250"/>
+                <TableColumn fx:id="colAction" text="Action" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- ===== FORMULAIRE ===== -->
+    <VBox spacing="20"
+          alignment="CENTER"
+          prefWidth="600"
+          style="-fx-background-color: #f9f9fb;
+                 -fx-padding: 25;
+                 -fx-border-radius: 12;
+                 -fx-background-radius: 12;
+                 -fx-border-color: #d1c4e9;
+                 -fx-border-width: 1;">
+
+        <!-- TITRE -->
+        <Label text="Gestion des Cours"
+               style="-fx-font-size: 20px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #5e35b1;" />
+
+        <!-- FORMULAIRE -->
+        <GridPane hgap="15" vgap="15" alignment="CENTER">
+
+            <Label text="Code :"
+                   style="-fx-font-weight: bold;" />
+            <TextField fx:id="codeField"
+                       promptText="Code du cours"
+                       prefWidth="220"
+                       GridPane.columnIndex="1"/>
+
+            <Label text="Intitulé :"
+                   GridPane.rowIndex="1"
+                   style="-fx-font-weight: bold;" />
+            <TextField fx:id="intituleField"
+                       promptText="Intitulé du cours"
+                       prefWidth="220"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="1"/>
+        </GridPane>
+
+        <!-- BOUTONS -->
+        <Button text="Créer le Cours"
+                onAction="#createCours"
+                prefWidth="200"
+                style="-fx-background-color: linear-gradient(#43a047, #2e7d32);
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 25;
+                       -fx-cursor: hand;" />
+
+        <Button text="Modifier le Cours"
+                onAction="#updateCours"
+                prefWidth="200"
+                style="-fx-background-color: linear-gradient(#7b1fa2, #512da8);
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 25;
+                       -fx-cursor: hand;" />
+    </VBox>
+
+</VBox>

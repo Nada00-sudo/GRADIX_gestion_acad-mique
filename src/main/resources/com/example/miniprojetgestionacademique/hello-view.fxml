@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.controller.MainController">
+
+    <!-- ===== MENU VERTICAL GAUCHE ===== -->
+    <left>
+        <VBox spacing="10" prefWidth="200"
+              style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+
+            <Label text="MENU"
+                   style="-fx-text-fill: white; -fx-font-size: 18px;" />
+
+            <Button text="Filière" onAction="#openFiliere"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;" />
+
+            <Button text="Cours" onAction="#openCours"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;" />
+
+            <Button text="Élève" onAction="#openEleve"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;" />
+
+            <Button text="Dossier Administratif" onAction="#openDossier"
+                    style="-fx-background-color: #34495e; -fx-text-fill: white;" />
+        </VBox>
+    </left>
+
+    <!-- ===== CONTENU CENTRAL ===== -->
+    <center>
+        <VBox alignment="CENTER">
+            <Label text="Bienvenue"
+                   style="-fx-font-size: 22px;" />
+        </VBox>
+    </center>
+
+</BorderPane>
